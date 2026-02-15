@@ -1,7 +1,7 @@
-import useGitHub from "./useGitHub";
+import useGitHub from "./useGithub";
 
 const GitHubProfile = () => {
-    const { user, loading, error } = useGitHub("learn-with-sumit");
+    const { user, loading, error } = useGitHub("SourovKarmokar");
 
     return (
         <>

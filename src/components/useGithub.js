@@ -1,28 +1,38 @@
-import {useEffect , UseState} from 'react'
+import { useEffect, useState , useDebugValue} from 'react'
 
-const useGithub =  (username) => {
-    const [user, setUser] = UseState(null);
-    const [error , setError] = UseState(null);
-    const [loading , setLoading] = UseState(true);
+const useGithub = (username) => {
+    useDebugValue(`Fetching data for ${username}`)
 
-    useEffect (() => {
-        const fetchData = await () => {
-            setLoading(true)
+    const [user, setUser] = useState(null);
+    const [error, setError] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useDebugValue( error ? `There is an error fetching the data for ${username} ` :
+        `No Error fetching the data for ${username}`
+     )
+
+    useEffect(() => {
+        const fetchData = async () => {
+            setLoading(true);
             try {
                 const response = await fetch(
                     `https://api.github.com/users/${username}`
                 );
-                const responseData = await response.json()
-                setUser(responseData)
-                setLoading(false)
+                const responseData = await response.json();
+                setUser(responseData);
+                setLoading(false);
                 console.log(responseData);
-                
-            }catch (error) {
-                setError(error)
-                setLoading(false)
+            } catch (error) {
+                setError(error);
+                setLoading(false);
             }
-        } 
-        }, [username])
+        };
+        
+        fetchData();
+    }, [username]);
 
-        return {user , loading , error}
+    useDebugValue(user, (user) => user?.bio )
+    return { user, loading, error };
 }
+
+export default useGithub;  

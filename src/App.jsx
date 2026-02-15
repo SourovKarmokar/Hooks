@@ -1,11 +1,12 @@
 import './App.css'
+import GitHubProfile from './components/GitHubProfile'
 
 function App() {
   
 
   return (
     <>
-    Hooks
+    <GitHubProfile/>
     </>
   )
 }
