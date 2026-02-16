@@ -4,9 +4,9 @@ import { useStateDisplayName } from './useStateDisplayName';
 const useGithub = (username) => {
     useDebugValue(`Fetching data for ${username}`)
 
-    const [user, setUser] = useState(null);
-    const [error, setError] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const [user, setUser] = useStateDisplayName(null , "userInfo");
+    const [error, setError] = useStateDisplayName(null , "errorInfo");
+    const [loading, setLoading] = useStateDisplayName(false , "loadingInfo");
 
     useDebugValue( error ? `There is an error fetching the data for ${username} ` :
         `No Error fetching the data for ${username}`
